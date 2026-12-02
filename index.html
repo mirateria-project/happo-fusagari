@@ -99,6 +99,13 @@ h1 small{display:block;font-size:14px;text-shadow:0 1px 0 var(--deep)}
 .happo .hbox{background:#e0f2f1;border-radius:14px;padding:12px;margin-top:8px;font-weight:700;line-height:1.7}
 .happo .now{font-size:20px;font-weight:900;color:#0b5d55}
 .happo .now.on{color:#fff;background:#0f766e;border-radius:14px;padding:10px 12px}
+.hx{margin-top:12px;background:#f3fbfa;border:2px solid #b7e3dd;border-radius:16px;padding:12px 14px}
+.hx h3{margin:0 0 6px;font-size:18px;color:#0b5d55;line-height:1.35}
+.hx p{margin:0;font-size:16px;line-height:1.75}
+.hx ul{margin:4px 0 0;padding-left:1.3em;font-size:16px;line-height:1.75}
+.hx .key{background:#fff59d;font-weight:800;padding:0 3px;border-radius:4px}
+.ttsBtn{width:100%;margin-top:12px;font-size:19px;background:#0f766e;box-shadow:0 5px 0 #08443f}
+.ttsBtn.on{background:#c2142f;box-shadow:0 5px 0 #7d0c1f}
 .bd.fs{background:#e9e4ff;color:#3e2a9b;border:2px solid #7d68e8}
 .trait{margin-top:10px;font-size:15px;color:#4c5872}
 /* fortune */
@@ -210,18 +217,6 @@ input[type=text]:focus{outline:3px solid var(--sun);border-color:var(--sun)}
  </section>
 
  <section class="card">
-  <h2><span data-en="This year's yakudoshi">今年の厄年の人</span><span class="tag" id="yY"></span></h2>
-  <div class="yk" id="yakuList"></div>
-  <div class="note" data-en="Yakudoshi uses &quot;kazoe&quot; age (age +1). Many people visit a shrine for a blessing.">厄年は「数え年」（今年の年齢＋1）で数えます。神社でお祓いを受ける人が多いです。</div>
- </section>
-
- <section class="card">
-  <h2><span data-en="Find by zodiac">干支で探す（早見表）</span></h2>
-  <div class="tabs" id="tabs"></div>
-  <table class="tbl" id="etoTbl"></table>
- </section>
-
- <section class="card">
   <div class="tools">
    <button class="btn yel" id="homeBtn" data-en="Add to Home Screen">ホーム画面に追加する方法</button>
    <button class="btn" id="shotBtn" data-en="Save whole screen as image">画面全体を画像で保存</button>
@@ -238,7 +233,7 @@ input[type=text]:focus{outline:3px solid var(--sun);border-color:var(--sun)}
 
 <script>
 {
-const VERSION='1.1.0';
+const VERSION='1.3.0';
 const BANNER_URL='https://mirateria-project.github.io/bana.kanri/banner.json';
 const JA=(navigator.language||'ja').toLowerCase().startsWith('ja');
 const t=(j,e)=>JA?j:e;
@@ -307,7 +302,6 @@ if(!JA){document.documentElement.lang='en';
   document.querySelectorAll('[data-en-ph]').forEach(el=>{el.placeholder=el.dataset.enPh});
   document.title="Shi-chan's Happo-fusagari";}
 $('ver').textContent=t('バージョン ','Version ')+VERSION;
-$('yY').textContent=JA?`${Y}年（${wareki(Y)}）`:String(Y);
 
 /* ---------- sound & press ---------- */
 let AC=null;
@@ -388,16 +382,59 @@ function renderResult(p){
   <div class="badges">${b.join('')}</div>
   <div class="trait">${t('言い伝えの性格：','Folk trait: ')}<b>${t(TRAIT[p.k][0],TRAIT[p.k][1])}</b></div>`;
 }
+const HX=[
+ {h:['八方塞がりってなに？','What is Happo-fusagari?'],
+  p:['「九星気学（きゅうせいきがく）」という、昔から暦（こよみ）に使われてきた考え方からきた言葉です。生まれた年によって、9つの星のどれか1つが<span class="key">自分の星</span>になります。',
+     'The word comes from Kyusei Kigaku, an old calendar tradition. Your birth year gives you one of nine stars as <span class="key">your own star</span>.']},
+ {h:['どうやって決まるの？','How is it decided?'],
+  p:['9つの星は毎年、<span class="key">真ん中</span>と8つの方角（東・西・南・北と、その間）を順番に回ります。自分の星が真ん中に入る年は、8つの方角すべてに囲まれて、どこへも動きにくい。これが「八方塞がり」です。<span class="key">9年に1回</span>めぐってきます。',
+     'Every year the nine stars move in turn through the <span class="key">center</span> and the eight directions. In the year your star sits in the center, it is surrounded on all eight sides and cannot move freely. That is Happo-fusagari. It comes <span class="key">once every 9 years</span>.']},
+ {h:['占いとどうちがうの？','How is it different from fortune-telling?'],
+  p:['毎日変わる運勢ではなく、暦で前から決まっている<span class="key">年回り（としまわり）</span>の言い伝えです。神社やお寺では、厄年と一緒に早見表を紙で配っている所もあり、<span class="key">八方除け（はっぽうよけ）</span>のお祓いを受ける人もいます。',
+     'It is not a daily fortune. It is a long-held tradition about <span class="key">year cycles</span>, fixed in advance by the calendar. Some shrines and temples hand out charts together with yakudoshi, and many people receive a <span class="key">Happo-yoke</span> blessing.']},
+ {h:['昔の人はどう過ごした？','How did people spend this year?'],
+  li:[['引っ越し・家を建てる・転職・お店を始めるなど、大きな決断はひかえる','Hold off on big decisions: moving, building a house, changing jobs, opening a shop'],
+      ['体調管理を大事にする','Take good care of your health'],
+      ['身の回りを整理する','Tidy up your surroundings'],
+      ['神社やお寺で八方除けのお祓いを受ける','Receive a Happo-yoke blessing at a shrine or temple']],
+  p2:['「悪いことが起きる年」と怖がるのではなく、<span class="key">無理をせず、次のチャンスに備える準備の年</span>と考えましょう。',
+      'Don\'t fear it as a "bad year". Think of it as <span class="key">a year to take it easy and prepare for the next good chance</span>.']}
+];
+const plain=h=>h.replace(/<[^>]+>/g,'');
+function hxSpeech(p,nxt){
+  const L=JA?0:1,parts=[];
+  parts.push(p.hp?t('あなたは、今年が八方塞がりの年です。',`This is your Happo-fusagari year.`):t(`あなたは、今年は八方塞がりではありません。次の八方塞がりは${nxt}年です。`,`This is not your Happo-fusagari year. The next one is ${nxt}.`));
+  HX.forEach(x=>{parts.push(x.h[L]);if(x.p)parts.push(plain(x.p[L]));if(x.li)x.li.forEach(i=>parts.push(i[L]+(JA?'。':'.')));if(x.p2)parts.push(plain(x.p2[L]))});
+  parts.push(t('一月一日から二月三日に生まれた人は、前の年の生まれとして見てください。','If you were born between January 1st and February 3rd, check the previous year.'));
+  return parts.join(JA?'\n':' ');
+}
+/* ---------- read aloud (device voice, works offline) ---------- */
+const TTS=('speechSynthesis' in window);let ttsOn=false,ttsKeep=null;
+function pickVoice(){if(!TTS)return null;const vs=speechSynthesis.getVoices();const lang=JA?'ja':'en';return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang)&&v.localService)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}}
+function ttsStop(){if(!TTS)return;try{speechSynthesis.cancel()}catch(e){}clearInterval(ttsKeep);ttsOn=false;const b=$('ttsBtn');if(b){b.classList.remove('on');b.textContent=t('🔊 説明を音声で聞く','🔊 Listen to the explanation')}}
+function ttsPlay(text){
+  if(!TTS){openModal(`<p>${t('この端末では読み上げが使えません','Read-aloud is not available on this device')}</p><div class="mbtns"><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`);return}
+  ttsStop();const v=pickVoice();const chunks=text.split(/\n|(?<=[。.!?])\s*/).map(x=>x.trim()).filter(Boolean);
+  ttsOn=true;const b=$('ttsBtn');if(b){b.classList.add('on');b.textContent=t('■ 読み上げを止める','■ Stop reading')}
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=JA?'ja-JP':'en-US';if(v)u.voice=v;u.rate=JA?0.95:0.9;if(i===chunks.length-1)u.onend=()=>ttsStop();u.onerror=()=>{};speechSynthesis.speak(u)});
+  clearInterval(ttsKeep);ttsKeep=setInterval(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending){ttsStop()}else if(speechSynthesis.paused){speechSynthesis.resume()}},1000);
+}
+addEventListener('pagehide',ttsStop);
 function renderHappo(p){
+  ttsStop();
   let nx=Y+((9-(p.age%9))%9);if(nx===Y&&!p.hp)nx+=9;const nxt=p.hp?Y+9:nx;
+  const L=JA?0:1;
   const now=p.hp?`<div class="now on">🧭 ${t('今年は八方塞がりの年です','This is your Happo-fusagari year')}</div>`
     :`<div class="now">✓ ${t('今年は八方塞がりではありません','Not a Happo-fusagari year')}</div>`;
-  $('happo').innerHTML=`<h2>🧭 ${t('八方塞がり','Happo-fusagari')}<span class="tag">${t(KYU[p.ks-1][0],KYU[p.ks-1][1])}</span></h2>
+  const ex=HX.map(x=>`<div class="hx"><h3>${x.h[L]}</h3>${x.p?`<p>${x.p[L]}</p>`:''}${x.li?`<ul>${x.li.map(i=>`<li>${i[L]}</li>`).join('')}</ul>`:''}${x.p2?`<p style="margin-top:8px">${x.p2[L]}</p>`:''}</div>`).join('');
+  $('happo').innerHTML=`<h2>🧭 ${t('八方塞がり','Happo-fusagari')}<span class="tag">${t('あなたの星：','Your star: ')}${t(KYU[p.ks-1][0],KYU[p.ks-1][1])}</span></h2>
   ${now}
   <div class="hbox">${t(`次の八方塞がり：<b>${nxt}年</b>（${nxt-p.year}歳）`,`Next: <b>${nxt}</b> (age ${nxt-p.year})`)}</div>
-  <div class="hbox">${t('日本の伝統的な考え方に基づいています。方位や運勢のバイオリズムにおいて、運気が下がる特定の時期を指す概念として、古くから意識されてきたものです。','Based on a traditional Japanese idea. It is a period when luck is said to dip in the cycle of directions and fortune, long kept in mind by many people.')}</div>
-  <div class="hbox">${t('大きな決断は避け、体調管理や身の回りの整理に集中して、次の好機に備える期間と捉えましょう。','Avoid big decisions. Focus on your health and tidying up, and get ready for the next good chance.')}</div>
-  <div class="note">${t('9年に1回めぐってきます。1月1日〜2月3日生まれの人は、前の年の生まれとして見てね。','Comes once every 9 years. If born Jan 1 – Feb 3, check the previous year.')}</div>`;
+  <button class="btn ttsBtn" id="ttsBtn">${t('🔊 説明を音声で聞く','🔊 Listen to the explanation')}</button>
+  ${ex}
+  <div class="note">${t('1月1日〜2月3日生まれの人は、前の年の生まれとして見てね（暦では立春が1年の始まりのため）。','If born Jan 1 – Feb 3, check the previous year (the old calendar year starts at Risshun).')}</div>`;
+  $('ttsBtn').onclick=()=>{if(ttsOn)ttsStop();else ttsPlay(hxSpeech(p,nxt))};
 }
 function renderFortune(p){
   const d=new Date(),ds=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
@@ -412,7 +449,7 @@ function renderFortune(p){
 function renderFuture(p){
   const ev=events(p,6);
   const rows=ev.map(e=>`<div class="ev"><div class="y">${e.y}<small>${t(`${e.age}歳／数え${e.kz}`,`age ${e.age} / kazoe ${e.kz}`)}</small></div><div class="t">${e.list.map(x=>`<span class="bd ${x.c==='yaku'?'yaku':x.c} " style="display:inline-block;margin:2px 4px 2px 0;font-size:15px;padding:4px 10px">${esc(x.txt)}</span>`).join('')}</div></div>`).join('');
-  $('future').innerHTML=`<h2>📅 ${t('これからの節目','Coming milestones')}</h2>${rows||`<div class="note">${t('予定はありません','Nothing ahead')}</div>`}
+  $('future').innerHTML=`<h2>📅 ${t('あなたの今後の節目','Your coming milestones')}</h2>${rows||`<div class="note">${t('予定はありません','Nothing ahead')}</div>`}
   <div class="note">${t(`体の節目は昔からの言い伝え（東洋医学の考え）で、女性は7の倍数、男性は8の倍数の歳に体が変わりやすいといわれます。`,`Body milestones come from old Eastern-medicine tradition: women at multiples of 7, men at multiples of 8.`)}</div>`;
 }
 function renderFam(){
@@ -429,21 +466,10 @@ $('famList').addEventListener('click',e=>{
 $('famName').addEventListener('keydown',e=>{if(e.key==='Enter')$('famAdd').click()});
 $('famAdd').onclick=()=>{const n=$('famName').value.trim();if(!n){$('famName').focus();speak(t('名前を入れてね','Please type a name'));return}
   S.fam.push({name:n,year:S.year,sex:S.sex});S.cur=S.fam.length-1;$('famName').value='';save();renderAll(true)};
-function renderYaku(){
-  const col=sex=>{const r=[];const tb=YAKU[sex];for(const k in tb){const b=+k;for(const [kz,ty] of [[b-1,'pre'],[b,'main'],[b+1,'post']]){const y=Y-kz+1;r.push(`<div class="row"><span>${y}${t('年生','')} <small>${esc(wareki(y).split(JA?'・':' / ')[0])} ${ETO[etoIdx(y)]}</small></span><span>${t('数え','')}${kz} <b>${yakuLabel({type:ty,big:tb[k]})}</b></span></div>`)}}return r.join('')};
-  $('yakuList').innerHTML=`<div><h3>👨 ${t('男性','Men')}</h3>${col('M')}</div><div><h3>👩 ${t('女性','Women')}</h3>${col('F')}</div>`;
-  $('yakuList').style.gridTemplateColumns=innerWidth<560?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))';
-}
-function renderTabs(){
-  $('tabs').innerHTML=ETO.map((e,i)=>`<button class="btn ${S.tab===i?'sel':''}" data-t="${i}" aria-label="${YOMI[i]}">${e}</button>`).join('');
-  const rows=[];for(let y=Y-((Y-4-S.tab)%12+12)%12;y>=MIN;y-=12){rows.push(`<tr class="${y===S.year?'me':''}"><td>${y}${t('年','')}</td><td>${esc(wareki(y))}</td><td class="r">${Y-y}${t('歳','')}</td></tr>`)}
-  $('etoTbl').innerHTML=`<thead><tr><th>${t('西暦','Year')}</th><th>${t('和暦','Japanese era')}</th><th style="text-align:right">${t('今年の年齢','Age')}</th></tr></thead><tbody>${rows.join('')}</tbody>`;
-}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;save();renderTabs()});
 function renderAll(talk){
   const p=info(S.year,S.sex);
   $('sexM').classList.toggle('sel',S.sex==='M');$('sexF').classList.toggle('sel',S.sex==='F');
-  renderResult(p);renderHappo(p);renderFortune(p);renderFuture(p);renderFam();renderTabs();markWheel();
+  renderResult(p);renderHappo(p);renderFortune(p);renderFuture(p);renderFam();markWheel();
   if(talk)speak(shiSay(p));
 }
 
@@ -472,7 +498,7 @@ async function makeShot(){
   if(p.hp)add(t('大きな決断は避け、体調管理や身の回りの整理に集中して、次の好機に備える期間と捉えましょう。','Avoid big decisions; focus on health and tidying up.'),28,'#0b5d55');
   if(p.fs)add(t('💜 今年は体の節目の年','💜 Body milestone year'),34,'#3e2a9b',1);
   add(t('しーちゃん：','Shi-chan: ')+shiSay(p),32,'#1d2433',0,'#fff3c4');
-  add(t('■ これからの節目','■ Coming milestones'),38,'#1b3a8f',1);
+  add(t('■ あなたの今後の節目','■ Your coming milestones'),38,'#1b3a8f',1);
   events(p,6).forEach(e=>add(`${e.y}${t('年','')}（${t(`${e.age}歳・数え${e.kz}`,`age ${e.age}, kazoe ${e.kz}`)}）  ${e.list.map(x=>x.txt).join('・')}`,30));
   if(S.fam.length){add(t('■ 家族・友だち','■ Family'),38,'#1b3a8f',1);
     S.fam.forEach(f=>{const q=info(f.year,f.sex);add(`${f.name}  ${ETO[q.k]}  ${f.year}${t('年生','')}  ${q.age}${t('歳','')}  ${q.yk?yakuLabel(q.yk):''} ${q.hp?t('八方塞がり','Happo'):''} ${q.tsb?t('トゥシビー','Tushibi'):''} ${q.fs?t('節目','Milestone'):''}`,30)})}
@@ -518,7 +544,7 @@ async function checkBanner(){
 }
 
 /* ---------- start ---------- */
-renderYaku();addEventListener('resize',()=>renderYaku());
+
 renderAll(false);
 requestAnimationFrame(()=>{wheelTo(S.year,false);markWheel();speak(shiSay(info(S.year,S.sex)))});
 checkBanner();
