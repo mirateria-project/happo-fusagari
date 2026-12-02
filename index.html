@@ -106,6 +106,23 @@ h1 small{display:block;font-size:14px;text-shadow:0 1px 0 var(--deep)}
 .hx .key{background:#fff59d;font-weight:800;padding:0 3px;border-radius:4px}
 .ttsBtn{width:100%;margin-top:12px;font-size:19px;background:#0f766e;box-shadow:0 5px 0 #08443f}
 .ttsBtn.on{background:#c2142f;box-shadow:0 5px 0 #7d0c1f}
+/* Q&A */
+.qa h2{color:#a3102a}
+.shrine{width:100%;font-size:19px;background:#b8325a;box-shadow:0 5px 0 #6e1733;margin-bottom:6px}
+.qa .net{font-size:14px;color:#55607a;text-align:center;margin:4px 0 12px}
+.qa details{background:#fff5f6;border:2px solid #f5c2cb;border-radius:16px;margin-bottom:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:12px 44px 12px 14px;font-weight:800;font-size:17px;line-height:1.45;position:relative;color:#7a0f22;transition:background .06s,transform .06s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;margin-right:8px;vertical-align:1px}
+.qa summary::after{content:"＋";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--red)}
+.qa details[open] summary::after{content:"－"}
+.qa summary:active,.qa summary.pr{background:#ffd9e0;transform:translateY(2px)}
+.qa .ans{padding:0 14px 14px;font-size:16px;line-height:1.8}
+.qa .ans ul{margin:4px 0 0;padding-left:1.3em}
+.qa .ans .key{background:#fff59d;font-weight:800;padding:0 3px;border-radius:4px}
+.qa .qsay{margin-top:10px;width:100%;font-size:16px;min-height:44px;background:#0f766e;box-shadow:0 4px 0 #08443f}
+.qa .qsay.on{background:#c2142f;box-shadow:0 4px 0 #7d0c1f}
+.toQa{width:100%;margin-top:12px;font-size:17px}
 .bd.fs{background:#e9e4ff;color:#3e2a9b;border:2px solid #7d68e8}
 .trait{margin-top:10px;font-size:15px;color:#4c5872}
 /* fortune */
@@ -161,6 +178,23 @@ input[type=text]:focus{outline:3px solid var(--sun);border-color:var(--sun)}
 .privacy.show{display:flex}
 .privacy div{background:#fff;color:#d40000;font-weight:900;font-size:20px;border-radius:18px;padding:20px;max-width:520px;text-align:center;border:4px solid #d40000}
 .privacy small{display:block;color:#333;font-size:14px;margin-top:10px;font-weight:700}
+/* opening */
+.op{position:fixed;inset:0;z-index:70;background:#0b0d12;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .7s ease}
+.op.out{opacity:0;pointer-events:none}
+.op .frame{position:relative;aspect-ratio:768/1376;height:100%;max-width:100%;max-height:100%;overflow:hidden}
+@supports not (aspect-ratio:1){.op .frame{width:100%}}
+.op .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);animation:opIn 2.4s ease-out forwards}
+@keyframes opIn{to{opacity:1;transform:scale(1)}}
+.op .glow{position:absolute;left:50%;top:63%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffd77a55 0,#ffd77a22 35%,transparent 68%);opacity:0;animation:glow 3.2s ease-in-out 1.4s infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+.op .ttl{position:absolute;left:0;right:0;top:0;height:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6%;color:#f3e3b5;opacity:0;animation:fadeUp 1.6s ease-out 1.2s forwards}
+.op .ttl b{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;font-size:min(4.2vh,calc(min(100vw,55.8vh)*.068),40px);letter-spacing:.1em;line-height:1.2;white-space:nowrap;text-shadow:0 0 14px #c9a24a88,0 2px 0 #000}
+.op .ttl small{font-size:min(1.6vh,calc(min(100vw,55.8vh)*.032),15px);white-space:nowrap;letter-spacing:.3em;color:#b9ab86;margin-top:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.op .go{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);min-width:58%;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(17px,2.6vh,24px);letter-spacing:.3em;padding:12px 18px 12px 26px;color:#f3e3b5;background:#14161cdd;border:2px solid #c9a24a;border-radius:14px;box-shadow:0 4px 0 #6b5422,0 0 18px #c9a24a44;opacity:0;animation:fadeIn 1s ease-out 2.4s forwards;cursor:pointer;transition:transform .06s,box-shadow .06s,background .06s}
+.op .go:active,.op .go.pr{transform:translate(-50%,4px);box-shadow:0 0 0 #0000;background:#3a3020}
+@keyframes fadeIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.op .frame img,.op .ttl,.op .go{animation-duration:.01s;animation-delay:0s}.op .glow{animation:none;opacity:.6}}
 @media (prefers-reduced-motion:reduce){.sky i,.shi img.talk,.bd.yaku.main,.np span{animation:none}}
 @media (max-width:380px){.etoBig{width:88px;height:88px}.etoBig b{font-size:46px}.tabs .btn{font-size:19px}}
 </style>
@@ -203,6 +237,7 @@ input[type=text]:focus{outline:3px solid var(--sun);border-color:var(--sun)}
 
  <section class="card" id="result"></section>
  <section class="card happo" id="happo"></section>
+ <section class="card qa" id="qa"></section>
  <section class="card fortune" id="fortune"></section>
  <section class="card" id="future"></section>
 
@@ -228,12 +263,20 @@ input[type=text]:focus{outline:3px solid var(--sun);border-color:var(--sun)}
  </section>
 </div>
 
+<div class="op" id="op" role="button" aria-label="はじめる">
+ <div class="frame">
+  <img src="opening.jpg" alt="">
+  <div class="glow"></div>
+  <div class="ttl"><b data-en="Shi-chan's Happo-fusagari">しーちゃんの八方塞がり</b><small data-en="ZODIAC · YAKUDOSHI">干支 ・ 厄年 ・ 節目</small></div>
+  <button class="go" id="opGo" data-en="START">はじめる</button>
+ </div>
+</div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="privacy" id="privacy"><div><span data-en="This app does not collect or send personal information. It only receives banner notices.">本アプリは個人情報を収集・送信しません。通信はバナー広告の受信のみを行います。</span><small data-en="Tap to close">タップで閉じます</small></div></div>
 
 <script>
 {
-const VERSION='1.3.0';
+const VERSION='1.5.0';
 const BANNER_URL='https://mirateria-project.github.io/bana.kanri/banner.json';
 const JA=(navigator.language||'ja').toLowerCase().startsWith('ja');
 const t=(j,e)=>JA?j:e;
@@ -306,7 +349,7 @@ $('ver').textContent=t('バージョン ','Version ')+VERSION;
 /* ---------- sound & press ---------- */
 let AC=null;
 function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1250;g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.07);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.08)}catch(e){}}
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,a,.fam,.wi,.np');if(!b)return;beep();if(b.classList.contains('btn')){b.classList.add('pr');setTimeout(()=>b.classList.remove('pr'),140)}},{passive:true});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,a,.fam,.wi,.np,summary,.op');if(!b)return;beep();if(b.classList.contains('btn')||b.classList.contains('go')||b.tagName==='SUMMARY'){b.classList.add('pr');setTimeout(()=>b.classList.remove('pr'),140)}},{passive:true});
 
 /* ---------- decoration ---------- */
 {const sky=$('sky'),items=['🌺','✨','💖','⭐','🌸','✨'];let h='';
@@ -380,7 +423,9 @@ function renderResult(p){
    <div class="num"><div>${t('生まれ年','Born')}</div><b>${p.year}</b></div>
   </div>
   <div class="badges">${b.join('')}</div>
-  <div class="trait">${t('言い伝えの性格：','Folk trait: ')}<b>${t(TRAIT[p.k][0],TRAIT[p.k][1])}</b></div>`;
+  <div class="trait">${t('言い伝えの性格：','Folk trait: ')}<b>${t(TRAIT[p.k][0],TRAIT[p.k][1])}</b></div>
+  <button class="btn red toQa" id="toQa">❓ ${t('厄年が分かったら、どうする？（Q&A）','Yakudoshi: what to do? (Q&A)')}</button>`;
+  $('toQa').onclick=()=>window.scrollTo({top:$('qa').offsetTop-10,behavior:'smooth'});
 }
 const HX=[
  {h:['八方塞がりってなに？','What is Happo-fusagari?'],
@@ -409,15 +454,17 @@ function hxSpeech(p,nxt){
   return parts.join(JA?'\n':' ');
 }
 /* ---------- read aloud (device voice, works offline) ---------- */
-const TTS=('speechSynthesis' in window);let ttsOn=false,ttsKeep=null;
+const TTS=('speechSynthesis' in window);let ttsOn=false,ttsKeep=null,ttsBtnEl=null,ttsIdle='';
 function pickVoice(){if(!TTS)return null;const vs=speechSynthesis.getVoices();const lang=JA?'ja':'en';return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang)&&v.localService)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null}
 if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}}
-function ttsStop(){if(!TTS)return;try{speechSynthesis.cancel()}catch(e){}clearInterval(ttsKeep);ttsOn=false;const b=$('ttsBtn');if(b){b.classList.remove('on');b.textContent=t('🔊 説明を音声で聞く','🔊 Listen to the explanation')}}
-function ttsPlay(text){
+function ttsStop(){if(!TTS)return;try{speechSynthesis.cancel()}catch(e){}clearInterval(ttsKeep);ttsOn=false;const b=ttsBtnEl;if(b&&b.isConnected){b.classList.remove('on');b.textContent=ttsIdle}ttsBtnEl=null}
+/* speed: 1.4.0 で約2割速く */
+const TTS_RATE=JA?1.15:1.1;
+function ttsPlay(text,btn){
   if(!TTS){openModal(`<p>${t('この端末では読み上げが使えません','Read-aloud is not available on this device')}</p><div class="mbtns"><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`);return}
   ttsStop();const v=pickVoice();const chunks=text.split(/\n|(?<=[。.!?])\s*/).map(x=>x.trim()).filter(Boolean);
-  ttsOn=true;const b=$('ttsBtn');if(b){b.classList.add('on');b.textContent=t('■ 読み上げを止める','■ Stop reading')}
-  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=JA?'ja-JP':'en-US';if(v)u.voice=v;u.rate=JA?0.95:0.9;if(i===chunks.length-1)u.onend=()=>ttsStop();u.onerror=()=>{};speechSynthesis.speak(u)});
+  ttsOn=true;const b=btn||$('ttsBtn');if(b){ttsBtnEl=b;ttsIdle=b.textContent;b.classList.add('on');b.textContent=t('■ 読み上げを止める','■ Stop reading')}
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang=JA?'ja-JP':'en-US';if(v)u.voice=v;u.rate=TTS_RATE;if(i===chunks.length-1)u.onend=()=>ttsStop();u.onerror=()=>{};speechSynthesis.speak(u)});
   clearInterval(ttsKeep);ttsKeep=setInterval(()=>{if(!speechSynthesis.speaking&&!speechSynthesis.pending){ttsStop()}else if(speechSynthesis.paused){speechSynthesis.resume()}},1000);
 }
 addEventListener('pagehide',ttsStop);
@@ -434,8 +481,63 @@ function renderHappo(p){
   <button class="btn ttsBtn" id="ttsBtn">${t('🔊 説明を音声で聞く','🔊 Listen to the explanation')}</button>
   ${ex}
   <div class="note">${t('1月1日〜2月3日生まれの人は、前の年の生まれとして見てね（暦では立春が1年の始まりのため）。','If born Jan 1 – Feb 3, check the previous year (the old calendar year starts at Risshun).')}</div>`;
-  $('ttsBtn').onclick=()=>{if(ttsOn)ttsStop();else ttsPlay(hxSpeech(p,nxt))};
+  $('ttsBtn').onclick=e=>{const b=e.currentTarget;if(ttsOn&&ttsBtnEl===b)ttsStop();else ttsPlay(hxSpeech(p,nxt),b)};
 }
+/* ---------- 厄年Q&A ---------- */
+const QA=[
+ {q:['厄年が分かったら、まず何をすればいい？','I found out it is my yakudoshi. What should I do first?'],
+  a:['昔から多いのは、神社やお寺で<span class="key">厄払い（厄除け）</span>のご祈祷を受けることです。予約なしで受けられる所も多いですが、時間や納めるお金（初穂料）は場所によってちがうので、行く前に電話で聞くと安心です。',
+     'The most common custom is to receive a <span class="key">yakubarai (protective blessing)</span> at a shrine or temple. Many places accept walk-ins, but times and offering fees differ, so it is good to call ahead.']},
+ {q:['厄払いはいつ行けばいい？','When should I get the blessing?'],
+  a:['<span class="key">お正月から節分（2月3日ごろ）まで</span>に行く人が多いです。ただ、ほとんどの神社やお寺は一年中受け付けています。気づいた時に行けば大丈夫です。誕生日に行く人もいます。',
+     'Many people go <span class="key">between New Year and Setsubun (around Feb 3)</span>. But most shrines and temples offer it all year, so going whenever you notice is fine. Some go on their birthday.']},
+ {q:['前厄・本厄・後厄って、どうちがうの？','What are pre-yaku, main yaku and post-yaku?'],
+  a:['<span class="key">本厄</span>がいちばん気をつける年です。その前の年が<span class="key">前厄</span>（そろそろ気をつけ始める年）、次の年が<span class="key">後厄</span>（だんだん抜けていく年）。3年続けて気をつけるのが昔からの習わしです。男性42歳・女性33歳は<span class="key">大厄</span>といって、特に大事にされてきました（数え年）。',
+     'The <span class="key">main yaku</span> year needs the most care. The year before is <span class="key">pre-yaku</span> (start being careful), and the year after is <span class="key">post-yaku</span> (it slowly fades). Traditionally you take care for all three years. Men at 42 and women at 33 (kazoe age) are the <span class="key">major yaku</span>.']},
+ {q:['厄年にやらない方がいいことは？','What should I avoid in a yakudoshi year?'],
+  a:['昔から、こんな<span class="key">大きなこと</span>は厄年を避けると言われてきました。<ul><li>結婚式</li><li>家を建てる・家を買う</li><li>引っ越し</li><li>転職・独立・お店を始める</li></ul>どうしてもその年にやるときは、<span class="key">先に厄払いを受けてから</span>にする人が多いです。逆に「結婚は厄落としになる」と考える地域もあります。',
+     'Traditionally people avoid <span class="key">big life events</span> in a yakudoshi year:<ul><li>Weddings</li><li>Building or buying a house</li><li>Moving</li><li>Changing jobs, going independent, opening a shop</li></ul>If it must happen that year, many people <span class="key">get a blessing first</span>. Some regions even say a wedding drives bad luck away.']},
+ {q:['昔の人は、厄年にどうしていたの？','What did people do in the old days?'],
+  a:['いろいろな「厄落とし」がありました。<ul><li>神社やお寺で厄払いを受ける</li><li>親せきや友だちを招いてごちそうし、厄をみんなに<span class="key">少しずつ分けて</span>軽くする</li><li>節分の豆まきで厄を追い出す</li><li>「長生き」を表す<span class="key">長いもの</span>（帯・ネクタイ・マフラーなど）や、ヘビのうろこ模様のものを身につける</li></ul>',
+     'There were many ways to "drop" bad luck:<ul><li>Receive a blessing at a shrine or temple</li><li>Invite relatives and friends for a meal to <span class="key">share the bad luck</span> so it gets lighter</li><li>Throw beans at Setsubun to chase it out</li><li>Wear <span class="key">long things</span> (sash, tie, scarf) meaning long life, or snake-scale patterns</li></ul>']},
+ {q:['沖縄ではどうするの？','What do people do in Okinawa?'],
+  a:['沖縄では、12年に1回の<span class="key">トゥシビー（生まれ年のお祝い）</span>が大事にされてきました。自分の干支の年は「厄の年」とも考えられていて、家族や親せきが集まってお祝いし、厄をはらいます。旧暦のお正月のころに祝う家が多く、<span class="key">ヒヌカン（火の神）</span>や御嶽（うたき）に手を合わせたり、ユタさんに拝んでもらう家もあります。',
+     'In Okinawa, the <span class="key">Tushibi (birth-year celebration)</span> every 12 years is very important. Your own zodiac year is also seen as a yaku year, so family and relatives gather to celebrate and drive bad luck away. Many families celebrate around the lunar New Year, pray to <span class="key">Hinukan (the fire god)</span> or at utaki sacred sites, and some ask a yuta to pray for them.']},
+ {q:['八方塞がりの年は、どう過ごせばいい？','How should I spend a Happo-fusagari year?'],
+  a:['厄年と同じように、<span class="key">大きな決断や、新しい方角への引っ越し</span>はひかえ目にと言われます。神社やお寺で<span class="key">八方除け</span>のお祓いを受ける人もいます。「動けない年」ではなく、<span class="key">準備と体を整える年</span>と考えましょう。',
+     'Like yakudoshi, people say to go easy on <span class="key">big decisions and moving</span>. Some receive a <span class="key">Happo-yoke</span> blessing. Think of it not as a "stuck year" but as <span class="key">a year to prepare and take care of yourself</span>.']},
+ {q:['家族が厄年のとき、周りの人はどうする？','What can family do when someone has a yakudoshi?'],
+  a:['昔から、<span class="key">長いもの</span>（ネクタイ・ベルト・マフラーなど）や、うろこ模様のものを<span class="key">贈る</span>習わしがあります。一緒に厄払いへ行ったり、「体の調子はどう？」と声をかけてあげるのもいいですね。',
+     'There is a custom of <span class="key">giving long things</span> (tie, belt, scarf) or snake-scale patterned items. Going to the blessing together, or simply asking "How are you feeling?", is also kind.']},
+ {q:['厄払いに行けないときは？','What if I cannot go for a blessing?'],
+  a:['お守りやお札を受けるだけでも大丈夫です。郵送で受け付けている神社やお寺もあります。沖縄なら、家のヒヌカンに手を合わせる家もあります。<span class="key">気持ちを落ち着けて、体を大事にすること</span>がいちばんです。',
+     'Just getting a charm (omamori) or talisman is fine. Some shrines and temples accept requests by mail. In Okinawa, some people pray at the Hinukan at home. <span class="key">Staying calm and caring for your body</span> matters most.']},
+ {q:['厄年って、本当に悪いことが起きるの？','Do bad things really happen in a yakudoshi?'],
+  a:['<span class="key">はっきりした根拠のない、昔からの言い伝え</span>です。ただ厄年は、仕事や家庭、体が変わりやすい年ごろと重なっています。昔の人が「この年は気をつけようね」と伝えてきた<span class="key">生活の知恵</span>と考えて、怖がらずに健康診断のきっかけにしましょう。',
+     'It is <span class="key">an old tradition with no proven basis</span>. But yakudoshi ages often match times when work, family and health change. Think of it as <span class="key">old wisdom</span> saying "take care this year", and use it as a reason for a health checkup instead of worrying.']},
+ {q:['数え年ってなに？','What is kazoe age?'],
+  a:['厄年は<span class="key">数え年</span>で見ます。生まれた時を1歳として、お正月が来るたびに1歳増える数え方です。だいたい「今年なる年齢＋1歳」です。このアプリの結果にも出ています。',
+     'Yakudoshi uses <span class="key">kazoe age</span>: you are 1 at birth and gain a year every New Year. It is roughly "your age this year + 1". It is shown in your result above.']}
+];
+const SHRINE_URL='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t('厄払い 神社 お寺','shrine temple yakubarai'));
+function qaSpeech(x){const L=JA?0:1;return x.q[L]+'\n'+plain(x.a[L].replace(/<li>/g,'\n').replace(/<\/li>/g,(JA?'。':'.')))}
+function renderQa(p){
+  const L=JA?0:1;
+  const head=p.yk?t(`今年は${yakuLabel(p.yk)}のあなたへ`,`For your ${yakuLabel(p.yk)} year`):t('厄年が来たときのために','For when your yakudoshi comes');
+  $('qa').innerHTML=`<h2>❓ ${t('厄年Q&A','Yakudoshi Q&A')}<span class="tag">${head}</span></h2>
+  <button class="btn shrine" id="shrineBtn">⛩ ${t('近くの神社・お寺を探す','Find shrines & temples nearby')}</button>
+  <div class="net">${t('※このボタンだけ通信が必要です（地図アプリが開きます）','* Only this button needs internet (opens your map app)')}</div>
+  ${QA.map((x,i)=>`<details data-q="${i}"><summary>${x.q[L]}</summary><div class="ans">${x.a[L]}<button class="btn qsay" data-say="${i}">${t('🔊 この答えを聞く','🔊 Listen to this answer')}</button></div></details>`).join('')}
+  <div class="note">${t('ここに書いたことは昔からの言い伝え・習わしです。やり方は地域や神社・お寺によってちがいます。','These are old customs and traditions. Practices differ by region, shrine and temple.')}</div>`;
+}
+$('qa').addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');
+  if(s){const b=s;if(ttsOn&&ttsBtnEl===b)ttsStop();else ttsPlay(qaSpeech(QA[+b.dataset.say]),b);return}
+  if(e.target.closest('#shrineBtn')){
+    if(!navigator.onLine){openModal(`<p>${t('通信がつながっていません。電波のある所でもう一度押してね','You are offline. Please try again where you have a connection.')}</p><div class="mbtns"><button class="btn gray" data-close>${t('閉じる','Close')}</button></div>`);return}
+    window.open(SHRINE_URL,'_blank','noopener');
+  }
+});
 function renderFortune(p){
   const d=new Date(),ds=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
   const h=hash(ds+'|'+p.k+'|'+p.sex+'|'+p.year);
@@ -469,7 +571,7 @@ $('famAdd').onclick=()=>{const n=$('famName').value.trim();if(!n){$('famName').f
 function renderAll(talk){
   const p=info(S.year,S.sex);
   $('sexM').classList.toggle('sel',S.sex==='M');$('sexF').classList.toggle('sel',S.sex==='F');
-  renderResult(p);renderHappo(p);renderFortune(p);renderFuture(p);renderFam();markWheel();
+  renderResult(p);renderHappo(p);renderQa(p);renderFortune(p);renderFuture(p);renderFam();markWheel();
   if(talk)speak(shiSay(p));
 }
 
@@ -498,6 +600,8 @@ async function makeShot(){
   if(p.hp)add(t('大きな決断は避け、体調管理や身の回りの整理に集中して、次の好機に備える期間と捉えましょう。','Avoid big decisions; focus on health and tidying up.'),28,'#0b5d55');
   if(p.fs)add(t('💜 今年は体の節目の年','💜 Body milestone year'),34,'#3e2a9b',1);
   add(t('しーちゃん：','Shi-chan: ')+shiSay(p),32,'#1d2433',0,'#fff3c4');
+  add(t('■ 厄年Q&A','■ Yakudoshi Q&A'),38,'#a3102a',1);
+  QA.forEach(x=>{const L=JA?0:1;add('Q. '+x.q[L],30,'#7a0f22',1);add(plain(x.a[L].replace(/<li>/g,' ・').replace(/<\/li>/g,'')),27,'#1d2433')});
   add(t('■ あなたの今後の節目','■ Your coming milestones'),38,'#1b3a8f',1);
   events(p,6).forEach(e=>add(`${e.y}${t('年','')}（${t(`${e.age}歳・数え${e.kz}`,`age ${e.age}, kazoe ${e.kz}`)}）  ${e.list.map(x=>x.txt).join('・')}`,30));
   if(S.fam.length){add(t('■ 家族・友だち','■ Family'),38,'#1b3a8f',1);
@@ -546,7 +650,13 @@ async function checkBanner(){
 /* ---------- start ---------- */
 
 renderAll(false);
-requestAnimationFrame(()=>{wheelTo(S.year,false);markWheel();speak(shiSay(info(S.year,S.sex)))});
+requestAnimationFrame(()=>{wheelTo(S.year,false);markWheel()});
+/* ---------- opening ---------- */
+{let opDone=false;
+ const opClose=()=>{if(opDone)return;opDone=true;const o=$('op');o.classList.add('out');setTimeout(()=>{o.remove();wheelTo(S.year,false);markWheel();speak(shiSay(info(S.year,S.sex)))},700)};
+ $('op').addEventListener('click',opClose);
+ if(!JA)$('op').setAttribute('aria-label','Start');
+}
 checkBanner();
 
 /* ---------- offline & auto update ---------- */
